@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Volleyballturnier Live</title><meta name="description" content="Live-Spielplan Volleyballturnier 18.12.2026">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--card:#fff;--soft:#f3f1ec;--ink:#14201c;--mut:#5d6b66;--line:#e2ded5;--court:#e4572e;--deep:#123d36;--ball:#ffcf33;--A:#e4572e;--B:#2b7de9;--C:#1f9d6b;--D:#8b5cf6}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1513;--card:#18211e;--soft:#1d2724;--ink:#eef3f0;--mut:#9fb0aa;--line:#2a3632;--deep:#0b2925}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.time,.sc,.num{font-family:"Barlow Condensed",Barlow,sans-serif}
+header{background:var(--court);color:#fff;padding:22px max(5vw,16px) 26px;position:relative;overflow:hidden}
+header svg{position:absolute;right:-30px;top:-10px;width:300px;height:200px;opacity:.28}
+.date{font-weight:600;font-size:15px}
+h1{font-size:clamp(36px,8vw,52px);line-height:1.02;margin:4px 0 10px;font-weight:800;position:relative}
+.stat{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.22);border-radius:99px;padding:5px 12px;font-size:14px;font-weight:600;position:relative}
+.dot{width:9px;height:9px;border-radius:50%;background:#bbb}.dot.on{background:#5dff9a;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,10px)}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+main{max-width:860px;margin:0 auto;padding:0 max(4vw,14px) 40px}
+section{padding-top:28px}
+h2{font-size:30px;line-height:1.05;margin:0 0 12px;font-weight:800}
+.note{font-size:14px;color:var(--mut)}
+.news{margin-top:18px;background:var(--ball);color:#14201c;border-radius:14px;padding:12px 16px;font-weight:600;white-space:pre-wrap}
+.now{margin-top:18px;background:var(--deep);color:#fff;border-radius:16px;padding:16px 18px}
+.now b{font-family:"Barlow Condensed";font-size:24px}.now .g{margin-top:10px;color:var(--ink)}
+.slot{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;margin-bottom:14px}
+.time{font-size:30px;font-weight:700;line-height:1;padding-top:10px;white-space:nowrap}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.g{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px 12px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--mut)}
+.chip{color:#fff;border-radius:99px;padding:1px 9px;font-weight:700;font-size:13px;background:var(--deep)}
+.chip.fin{background:#c99700}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin-top:8px}
+.tm{font-weight:700;font-size:17px;line-height:1.2;overflow-wrap:anywhere}.tm.r{text-align:right}
+.tm.ph{font-weight:500;font-style:italic;color:var(--mut)}.tm.win{color:var(--C)}
+.sc{font-size:28px;font-weight:800;background:var(--soft);border-radius:10px;padding:2px 10px;min-width:84px;text-align:center;white-space:nowrap}
+.ref{margin-top:6px;font-size:13px;color:var(--mut)}
+.pause{border:2px dashed var(--court);border-radius:14px;padding:12px;text-align:center;font-weight:700;color:var(--court);margin:4px 0 16px}
+.flash{animation:fl 2.4s}@keyframes fl{0%,40%{background:#ffe9a3}}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}
+caption{text-align:left;font:800 22px "Barlow Condensed";padding:0 0 6px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.n,th.n{text-align:left;font-weight:700}tr:last-child td{border-bottom:0}
+tr.q td:first-child{box-shadow:inset 4px 0 var(--C)}
+ol.ab{list-style:none;padding:0;margin:0}
+ol.ab li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+ol.ab .num{font-size:22px;font-weight:700}
+ul.rules{padding-left:20px;margin:0}
+.log{list-style:none;padding:0;margin:0}.log li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.log time{color:var(--mut);font-size:14px;padding-top:2px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,160%);background:var(--deep);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;max-width:92vw;transition:transform .35s;z-index:9}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:600px){.slot,ol.ab li{grid-template-columns:58px minmax(0,1fr)}.time{font-size:24px}.sc{font-size:24px;min-width:72px}header svg{width:220px}}
+@media(prefers-reduced-motion:reduce){.flash,.dot.on{animation:none}}
+</style></head><body>
+<header>
+<svg viewBox="0 0 300 200" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="4"><rect x="20" y="30" width="260" height="140"/><line x1="150" y1="22" x2="150" y2="178" stroke-width="7"/><line x1="105" y1="30" x2="105" y2="170"/><line x1="195" y1="30" x2="195" y2="170"/></g><circle cx="232" cy="72" r="18" fill="#ffcf33"/></svg>
+<div class="date">Thementag · Freitag, 18. Dezember 2026</div>
+<h1>Volleyballturnier</h1>
+<span class="stat"><span class="dot" id="dot"></span><span id="stat">Lädt …</span></span>
+</header>
+<nav><a href="#spiele">Spiele</a><a href="#tabellen">Tabellen</a><a href="#kofinale">K.-o.-Runde</a><a href="#ablauf">Ablauf</a><a href="#aenderungen">Änderungen</a></nav>
+<main>
+<div id="news"></div>
+<div id="now"></div>
+<section id="spiele"><h2>Spiele</h2><div id="games"></div></section>
+<section id="tabellen"><h2>Tabellen</h2><p class="note">Sortiert nach Siegen, dann Punktdifferenz. Grün markiert: weiter ins Viertelfinale.</p><div class="tabs" id="tabs"></div></section>
+<section id="kofinale"><h2>K.-o.-Runde</h2><div id="ko"></div></section>
+<section id="ablauf"><h2>Tagesablauf</h2><ol class="ab" id="ab"></ol><h2 style="margin-top:24px">Regeln</h2><ul class="rules" id="rules"></ul></section>
+<section id="aenderungen"><h2>Ergebnisse &amp; Änderungen</h2><ol class="log" id="log"></ol></section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const SID='1ycqxzr0Q5oh4QKLuwxYqLmzJw0L6hV3Mcbs-gC587j8';
+const URL='https://docs.google.com/spreadsheets/d/'+SID+'/gviz/tq?headers=0&sheet=Web&range=A1:AB25&tqx=responseHandler:';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D=null,lastOk=0,LOG=[],inflight=false;
+const PH=/^(Sieger |Verlierer |\d\. Gruppe )/;
+const GCOL={A:'var(--A)',B:'var(--B)',C:'var(--C)',D:'var(--D)'};
+const toMin=t=>{const m=/(\d+):(\d+)/.exec(t||'');return m?+m[1]*60+ +m[2]:0};
+const done=g=>g.sh!==''&&g.sa!=='';
+const now=()=>new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+function label(g){return /^\d+$/.test(g.nr)?'Spiel '+g.nr:/^(VF|HF)/.test(g.nr)?g.nr:g.rd}
+function parse(res){
+  const rows=(res&&res.table&&res.table.rows)||[];
+  const c=(r,k)=>{const x=rows[r-1]&&rows[r-1].c&&rows[r-1].c[k];return x&&x.v!=null?String(x.v).trim():''};
+  const games=[];
+  for(let r=5;r<=25;r++){if(r===17)continue;games.push({row:r,nr:c(r,0),t:c(r,1),f:c(r,2),rd:c(r,3),h:c(r,4),sh:c(r,5),sa:c(r,7),a:c(r,8),ref:c(r,9),w:c(r,10),ko:r>=18})}
+  const groups=[5,11,17,23].map(s=>({name:c(s-2,13),rows:[0,1,2].map(i=>[13,14,15,16,17,18,19,20].map(k=>c(s+i,k)))}));
+  const ablauf=[];for(let r=4;r<=12;r++){if(c(r,26)||c(r,27))ablauf.push([c(r,26),c(r,27)])}
+  const rules=[];for(let r=15;r<=20;r++){if(c(r,27))rules.push(c(r,27))}
+  const nw=c(3,1);return{news:/^Hier stehen aktuelle/.test(nw)?'':nw,pause:c(17,0),games,groups,ablauf,rules};
+}
+function card(g){
+  const d=done(g),hw=d&&g.w===g.h,aw=d&&g.w===g.a;
+  const grp=(/Gruppe ([A-D])/.exec(g.rd)||[])[1];
+  const chip=g.ko?`<span class="chip ${g.rd==='FINALE'?'fin':''}">${esc(/^(VF|HF)/.test(g.nr)?g.nr.replace('VF','Viertelfinale').replace('HF','Halbfinale'):g.rd)}</span>`:`<span class="chip" style="background:${GCOL[grp]||'var(--deep)'}">${esc(g.rd)}</span>`;
+  const nm=(n,w,r)=>`<div class="tm${r?' r':''}${PH.test(n)?' ph':''}${w?' win':''}">${esc(n)}</div>`;
+  return `<article class="g" data-row="${g.row}"><div class="meta">${chip}<span>${esc(g.f)}</span>${g.ko?'':`<span>Spiel ${esc(g.nr)}</span>`}</div>
+  <div class="row">${nm(g.h,hw)}<div class="sc">${d?esc(g.sh)+' : '+esc(g.sa):'– : –'}</div>${nm(g.a,aw,1)}</div>${g.ref&&g.ref!=='Orga'?`<div class="ref">Schiri: ${esc(g.ref)}</div>`:''}</article>`;
+}
+function slots(list){
+  const by={};list.forEach(g=>(by[g.t]=by[g.t]||[]).push(g));
+  return Object.keys(by).sort((a,b)=>toMin(a)-toMin(b)).map(t=>`<div class="slot"><div class="time">${esc(t)}</div><div class="games">${by[t].map(card).join('')}</div></div>`).join('');
+}
+function renderNow(){
+  if(!D)return;
+  const n=new Date(),day=n.getFullYear()===2026&&n.getMonth()===11&&n.getDate()===18,min=n.getHours()*60+n.getMinutes();
+  const fin=D.games.find(g=>g.rd==='FINALE');let h='';
+  if(fin&&fin.w){h=`<b>🏆 Turniersieger: ${esc(fin.w)}</b>`}
+  else if(day&&min>=480){
+    const live=D.games.filter(g=>min>=toMin(g.t)&&min<toMin(g.t)+20&&!done(g));
+    const next=D.games.filter(g=>toMin(g.t)>min).sort((a,b)=>toMin(a.t)-toMin(b.t));
+    const nx=next.length?next.filter(g=>g.t===next[0].t):[];
+    h=live.length?`<b>Läuft gerade</b><div class="games">${live.map(card).join('')}</div>`:nx.length?`<b>Als Nächstes · ${esc(nx[0].t)} Uhr</b><div class="games">${nx.map(card).join('')}</div>`:'';
+  }else if(n<new Date(2026,11,18)){const d=Math.ceil((new Date(2026,11,18)-n)/864e5);h=`<b>Noch ${d} ${d===1?'Tag':'Tage'} bis zum Turnier</b><div>Start am 18.12. um 08:00 Uhr</div>`}
+  $('now').innerHTML=h?`<div class="now">${h}</div>`:'';
+}
+function renderLog(){
+  $('log').innerHTML=LOG.length?LOG.map(e=>`<li><time>${esc(e.t)}</time><span>${esc(e.m)}</span></li>`).join(''):'<li><span></span><span class="note">Noch keine Ergebnisse.</span></li>';
+}
+function render(prev){
+  $('news').innerHTML=D.news?`<div class="news">📣 ${esc(D.news)}</div>`:'';
+  renderNow();
+  const pz=toMin('10:30'),grp=D.games.filter(g=>!g.ko);
+  $('games').innerHTML=slots(grp.filter(g=>toMin(g.t)<pz))+`<div class="pause">${esc(D.pause||'Pause')}</div>`+slots(grp.filter(g=>toMin(g.t)>=pz));
+  $('ko').innerHTML=slots(D.games.filter(g=>g.ko));
+  $('tabs').innerHTML=D.groups.map(gr=>{const L=(/([A-D])$/.exec(gr.name)||[])[1];const full=gr.rows.reduce((s,r)=>s+(+r[2]||0),0)===6;
+    return `<table><caption style="color:${GCOL[L]||'inherit'}">${esc(gr.name)}</caption><thead><tr><th>#</th><th class="n">Team</th><th>Sp.</th><th>S</th><th>N</th><th>Pkt.</th><th>Diff.</th></tr></thead><tbody>${gr.rows.map((r,i)=>`<tr class="${i<2&&full?'q':''}"><td>${esc(r[0])}</td><td class="n">${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td>${esc(r[5])}:${esc(r[6])}</td><td>${(+r[7]>0?'+':'')+esc(r[7])}</td></tr>`).join('')}</tbody></table>`}).join('');
+  $('ab').innerHTML=D.ablauf.map(a=>`<li><span class="num">${esc(a[0])}</span><span>${esc(a[1])}</span></li>`).join('');
+  $('rules').innerHTML=D.rules.map(r=>`<li>${esc(r)}</li>`).join('');
+  if(prev)D.games.forEach(g=>{const o=prev.games.find(x=>x.row===g.row);if(o&&JSON.stringify(o)!==JSON.stringify(g))document.querySelectorAll(`.g[data-row="${g.row}"]`).forEach(el=>el.classList.add('flash'))});
+  renderLog();
+}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),4500)}
+function apply(d){
+  const prev=D;D=d;lastOk=Date.now();
+  $('dot').classList.add('on');$('stat').textContent='Live · aktualisiert sich automatisch';
+  if(!prev){
+    LOG=d.games.filter(done).slice().reverse().map(g=>({t:g.t,m:`${label(g)}: ${g.h} ${g.sh}:${g.sa} ${g.a}`}));
+  }else{
+    const msgs=[];
+    d.games.forEach(g=>{const o=prev.games.find(x=>x.row===g.row);if(!o)return;
+      if(done(g)&&(o.sh!==g.sh||o.sa!==g.sa))msgs.push(`${label(g)}: ${g.h} ${g.sh}:${g.sa} ${g.a}`);
+      else if(!done(g)&&done(o))msgs.push(`${label(g)}: Ergebnis gelöscht`);
+      else if(o.t!==g.t)msgs.push(`${label(g)}: neue Uhrzeit ${g.t}`);});
+    if(d.news!==prev.news)msgs.push(d.news?'📣 '+d.news:'Ankündigung entfernt');
+    msgs.forEach(m=>LOG.unshift({t:now(),m}));LOG=LOG.slice(0,60);
+    if(msgs.length)toast('Neu: '+msgs[msgs.length-1]);
+  }
+  render(prev);
+}
+function load(){
+  if(inflight||document.hidden)return;inflight=true;
+  const cb='vb'+Date.now(),s=document.createElement('script');
+  const t=setTimeout(()=>{cleanup();fail()},15000);
+  function cleanup(){clearTimeout(t);inflight=false;try{delete window[cb]}catch(e){window[cb]=undefined}s.remove()}
+  window[cb]=res=>{cleanup();if(res&&res.status==='ok')apply(parse(res));else fail()};
+  s.onerror=()=>{cleanup();fail()};
+  s.src=URL+cb+'&_='+Date.now();document.body.appendChild(s);
+}
+function fail(){$('dot').classList.remove('on');$('stat').textContent=D?'Verbindung unterbrochen · versuche erneut':'Daten konnten nicht geladen werden · versuche erneut'}
+load();setInterval(load,15000);setInterval(renderNow,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+}
+</script>
+</body></html>
