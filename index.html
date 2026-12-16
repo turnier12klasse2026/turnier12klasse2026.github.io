@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thementag 18.12.2026 · Turniere</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#14201c;--mut:#5d6b66;--deep:#123d36;--ball:#ffcf33}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1513;--ink:#eef3f0;--mut:#9fb0aa;--deep:#0b2925}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;display:flex;flex-direction:column}
+header{background:var(--deep);color:#fff;padding:28px max(5vw,18px) 30px}
+.date{color:var(--ball);font-weight:600;font-size:15px}
+h1{font:800 clamp(38px,9vw,56px)/1 "Barlow Condensed",sans-serif;margin:6px 0 8px}
+header p{margin:0;color:#c9d8d2}
+main{flex:1;max-width:820px;width:100%;margin:0 auto;padding:24px max(4vw,16px) 40px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-content:start}
+a.t{display:flex;flex-direction:column;justify-content:space-between;min-height:220px;border-radius:22px;padding:22px 22px 20px;color:#fff;text-decoration:none;position:relative;overflow:hidden;transition:transform .15s}
+a.t:hover,a.t:focus-visible{transform:translateY(-3px);outline:none;box-shadow:0 0 0 4px var(--ball)}
+.v{background:#e4572e}.d{background:#2b7de9}
+a.t svg{position:absolute;right:-24px;top:-24px;width:170px;height:170px;opacity:.25}
+.lbl{font-size:14px;font-weight:600;opacity:.9}
+.nm{font:800 44px/1 "Barlow Condensed",sans-serif;margin-top:6px}
+.go{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:#fff;color:var(--ink);font-weight:600;border-radius:99px;padding:10px 18px;margin-top:18px}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:0 16px 24px}
+@media(prefers-reduced-motion:reduce){a.t{transition:none}}
+</style></head><body>
+<header><div class="date">Thementag · Freitag, 18. Dezember 2026</div><h1>Turniere</h1><p>Welchen Spielplan willst du sehen?</p></header>
+<main>
+<a class="t v" href="volleyball/">
+<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#fff" stroke-width="6"/><path d="M50 6C30 30 30 70 50 94M8 34c27 6 57 6 84 0M14 76c26-14 46-36 48-68" fill="none" stroke="#fff" stroke-width="6"/></svg>
+<div><div class="lbl">Live-Spielplan</div><div class="nm">Volleyball</div></div><span class="go">Zum Spielplan →</span></a>
+<a class="t d" href="voelkerball/">
+<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#fff" opacity=".9"/><circle cx="36" cy="38" r="10" fill="#2b7de9" opacity=".4"/></svg>
+<div><div class="lbl">Live-Spielplan</div><div class="nm">Völkerball</div></div><span class="go">Zum Spielplan →</span></a>
+</main>
+<footer>Ergebnisse, Tabellen und K.-o.-Runde – immer aktuell.</footer>
+</body></html>
